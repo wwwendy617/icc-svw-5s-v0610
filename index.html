@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID.ERA 5S 爆点秀 · 五星战士 · ICC GROUP</title>
+<!-- T2 长页 · editorial-cream VI · v0610-v4 ICC rev · 几何点缀 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5efe2;--paper2:#ece4d4;--paper3:#faf6ee;
+  --ink:#1a1814;--muted:#6b6358;--line:#c4b8a4;
+  --accent:#1f4a3a;--accent2:#d97706;--brand:#b91c1c;
+  --blue:#2563eb;--geo:rgba(31,74,58,.08);
+  --wrap:min(1180px,100% - 48px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --font-s:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-d:"Noto Serif SC","STSong",serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--font-s);font-size:17px;line-height:1.6;color:var(--ink);
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--geo) 1px,transparent 1px),
+    linear-gradient(90deg,var(--geo) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,li,td,th{word-break:keep-all;line-break:strict}
+strong{font-weight:900}
+em.kw{font-style:normal;color:var(--accent);font-weight:900}
+
+/* ── 几何装饰层 ── */
+.geo-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.geo-deco .c1{position:absolute;width:320px;height:320px;border:2px solid var(--accent);border-radius:50%;top:-80px;right:-60px;opacity:.12}
+.geo-deco .c2{position:absolute;width:180px;height:180px;border:2px dashed var(--accent2);border-radius:50%;bottom:20%;left:-40px;opacity:.18}
+.geo-deco .sq{position:absolute;width:64px;height:64px;border:3px solid var(--brand);transform:rotate(45deg);opacity:.1}
+.geo-deco .sq.s1{top:35%;right:8%}
+.geo-deco .sq.s2{bottom:12%;left:6%;width:40px;height:40px}
+.geo-deco .tri{position:absolute;width:0;height:0;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:48px solid var(--accent2);opacity:.12;top:55%;right:4%}
+
+.progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:200;width:0;transition:width .1s linear}
+
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,239,226,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:var(--wrap);margin:0 auto;padding:12px 0;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.topbar .brand{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.topbar .tag{background:var(--accent);color:var(--paper);padding:5px 14px;border-radius:4px;font-size:11px;font-weight:700}
+.nav-mini{display:flex;flex-wrap:wrap;gap:4px 8px}
+.nav-mini a{
+  font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;
+  padding:4px 10px;border-radius:999px;border:1px solid transparent;
+}
+.nav-mini a:hover{color:var(--accent);border-color:var(--line);background:var(--paper3)}
+
+.doc{position:relative;z-index:1;max-width:var(--wrap);margin:0 auto;padding-bottom:80px}
+
+/* ── 封面 ── */
+.hero{
+  padding:clamp(48px,8vw,88px) 0 clamp(40px,6vw,64px);
+  text-align:center;position:relative;
+}
+.hero::before{
+  content:"";position:absolute;left:50%;top:24px;transform:translateX(-50%);
+  width:120px;height:4px;background:var(--brand);
+}
+.hero-geo{
+  position:absolute;top:16px;left:24px;width:12px;height:12px;
+  background:var(--accent2);transform:rotate(45deg);opacity:.6;
+}
+.hero-geo.r{left:auto;right:24px;background:var(--accent)}
+.hero .chap-watermark{
+  position:absolute;right:0;top:0;font-family:var(--font-d);font-size:clamp(6rem,14vw,10rem);
+  font-weight:900;color:var(--accent);opacity:.06;line-height:1;pointer-events:none;
+}
+.hero h1{
+  font-family:var(--font-d);font-size:clamp(2.2rem,5vw,3.4rem);
+  font-weight:900;line-height:1.2;margin-bottom:12px;
+}
+.hero h1 .hl{color:var(--accent)}
+.hero .meta-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--muted);margin:16px 0}
+.hero .meta-row img{height:32px}
+.hero .cover-kv{
+  width:100%;max-height:300px;margin:20px auto;border-radius:12px;
+  overflow:hidden;border:2px solid var(--line);position:relative;
+}
+.hero .cover-kv::after{
+  content:"";position:absolute;inset:0;
+  border:1px solid var(--accent);margin:8px;border-radius:8px;pointer-events:none;opacity:.35;
+}
+.hero .cover-kv img{width:100%;height:300px;object-fit:cover;object-position:center 58%;display:block}
+.hero .sub{font-size:16px;color:var(--muted);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.pill{
+  font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;
+  border:2px solid var(--line);background:var(--paper3);color:var(--ink);
+}
+.pill.hot{border-color:var(--brand);color:var(--brand);background:rgba(185,28,28,.06)}
+
+/* ── 章节通用 ── */
+.sec{
+  padding:clamp(40px,5vw,64px) 0;
+  border-bottom:1px solid var(--line);position:relative;
+}
+.sec:last-child{border-bottom:none}
+.sec-num{
+  position:absolute;left:-8px;top:clamp(40px,5vw,64px);
+  font-family:var(--font-d);font-size:clamp(3rem,6vw,4.5rem);
+  font-weight:900;color:var(--accent);opacity:.1;line-height:1;
+}
+.sec-head{margin-bottom:28px;position:relative;padding-left:20px}
+.sec-head::before{
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;
+  background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:3px;
+}
+.sec-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent2);margin-bottom:8px;
+}
+.sec-label::after{content:"◆";font-size:8px;color:var(--brand)}
+.sec-head h2{
+  font-family:var(--font-d);font-size:clamp(1.75rem,3.5vw,2.35rem);
+  font-weight:900;line-height:1.25;
+}
+.sec-head h2 .em{color:var(--accent)}
+.sec-head .lead{font-size:17px;color:var(--muted);margin-top:10px;font-weight:500}
+
+/* ── 组件 ── */
+.goals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.goal{
+  background:var(--paper3);border:2px solid var(--line);border-radius:10px;
+  padding:18px 16px;position:relative;overflow:hidden;
+}
+.goal::after{
+  content:"";position:absolute;top:-12px;right:-12px;width:40px;height:40px;
+  border:2px solid var(--accent);border-radius:50%;opacity:.15;
+}
+.goal .n{font-family:var(--font-d);font-size:1.6rem;font-weight:900;color:var(--accent);opacity:.35}
+.goal p{font-size:14px;font-weight:600;margin-top:6px;line-height:1.45}
+
+.quote{
+  margin-top:20px;padding:20px 24px;background:var(--paper3);
+  border-left:5px solid var(--accent2);border-radius:0 10px 10px 0;
+  font-family:var(--font-d);font-size:clamp(1.05rem,2vw,1.2rem);font-weight:700;line-height:1.5;
+}
+.bar-navy{
+  margin-top:16px;padding:14px 20px;background:var(--accent);color:var(--paper);
+  border-radius:10px;text-align:center;font-weight:900;font-size:16px;
+}
+
+.tbl{width:100%;border-collapse:collapse;border-spacing:0;font-size:14px;margin-top:16px;background:var(--paper3);table-layout:fixed}
+.tbl th,.tbl td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:middle;line-height:1.55}
+.tbl th{background:var(--paper2);font-weight:900;color:var(--accent);font-size:13px}
+.tbl td{font-weight:600}
+.tbl-wrap{overflow-x:auto;margin-top:16px;border-radius:10px;border:2px solid var(--line);-webkit-overflow-scrolling:touch}
+.tbl.anchor-tbl th,.tbl.anchor-tbl td{padding:20px 18px;line-height:1.6;vertical-align:middle}
+.tbl.anchor-tbl td{min-height:56px}
+.anchor-copy .tbl-wrap{margin-top:auto;flex-shrink:0;border:2px solid var(--line)}
+.anchor-copy .tbl{margin-top:0}
+.star-date{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:8px}
+.star-card.navy .star-date{opacity:.85;color:var(--paper)}
+
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
+.star-card{
+  background:var(--paper3);border:2px solid var(--line);border-radius:10px;
+  padding:16px 12px;text-align:center;position:relative;
+}
+.star-card::before{content:"★";position:absolute;top:8px;right:10px;font-size:10px;color:var(--accent2);opacity:.6}
+.star-card h3{font-family:var(--font-d);font-size:1.4rem;font-weight:900;color:var(--accent)}
+.star-card p{font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+.star-card.navy{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.star-card.navy h3,.star-card.navy p{color:var(--paper)}
+
+.anchor-split{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:stretch}
+.anchor-photo{
+  border-radius:12px;overflow:hidden;border:2px solid var(--line);position:relative;
+  background:var(--paper2);display:flex;flex-direction:column;min-height:100%;
+}
+.anchor-photo img{flex:1;width:100%;min-height:0;display:block;object-fit:contain;object-position:center center}
+.anchor-photo .lbl{
+  position:absolute;bottom:0;left:0;right:0;padding:10px 14px;
+  background:linear-gradient(transparent,rgba(26,24,20,.75));color:#fff;
+  font-size:12px;font-weight:700;
+}
+.anchor-copy{display:flex;flex-direction:column;height:100%}
+.hook-box{
+  padding:16px 20px;background:var(--paper2);border:2px dashed var(--accent2);
+  border-radius:10px;font-family:var(--font-d);font-size:1.1rem;font-weight:900;
+  margin:0 0 12px;text-align:center;flex-shrink:0;
+}
+.reason-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px;flex:1;align-content:start}
+.anchor-copy .bio{flex-shrink:0}
+.reason-item{
+  padding:12px 14px;background:var(--paper3);border:1px solid var(--line);
+  border-radius:8px;font-size:13px;font-weight:600;
+}
+.reason-item strong{color:var(--accent);display:block;margin-bottom:4px;font-weight:900}
+
+.act-visual{
+  margin-top:12px;border-radius:8px;overflow:hidden;border:2px solid var(--line);
+  background:var(--paper2);
+}
+.act-visual img{width:100%;display:block;object-fit:cover;max-height:180px}
+.act-visual .act-visual-cap{
+  padding:8px 12px;font-size:11px;font-weight:700;color:var(--muted);text-align:center;
+}
+.act-campaign{
+  display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;
+  color:var(--brand);background:rgba(185,28,28,.08);padding:4px 10px;border-radius:4px;
+  margin-bottom:8px;
+}
+.act-event{font-size:12px;font-weight:700;color:var(--accent2);margin-bottom:10px}
+.camp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.camp-card{
+  padding:16px;background:var(--paper3);border:2px solid var(--line);border-radius:10px;
+}
+.camp-card h4{font-size:14px;font-weight:900;color:var(--accent);margin-bottom:8px}
+.camp-card p{font-size:13px;font-weight:600;color:var(--muted);line-height:1.5}
+.divide-table{margin-top:12px}
+.divide-table th,.divide-table td{font-size:13px}
+.star-card .brief{font-size:11px;color:var(--accent2);font-weight:800;margin-top:4px;display:block}
+
+.shulaibao{
+  font-family:var(--font-d);font-size:clamp(1.2rem,2.2vw,1.55rem);
+  font-weight:900;line-height:1.65;text-align:center;
+  padding:28px 24px;margin:20px 0;
+  background:var(--paper3);border:2px solid var(--line);border-radius:12px;
+  position:relative;
+}
+.shulaibao::before,.shulaibao::after{
+  content:"";position:absolute;width:20px;height:20px;border:3px solid var(--accent);opacity:.25;
+}
+.shulaibao::before{top:10px;left:10px;border-right:none;border-bottom:none}
+.shulaibao::after{bottom:10px;right:10px;border-left:none;border-top:none}
+.shulaibao em{font-style:normal;color:var(--accent2)}
+.shulaibao.xs{font-size:15px;padding:16px;text-align:left;line-height:1.55}
+
+.meme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.meme-card{
+  background:var(--paper3);border:2px solid var(--line);border-radius:10px;
+  padding:16px;display:flex;flex-direction:column;gap:8px;
+}
+.meme-card .stars{font-size:11px;font-weight:900;color:var(--accent2);letter-spacing:.05em}
+.meme-card .orig{font-size:14px;font-weight:600;color:var(--muted)}
+.meme-card .rewrite{font-size:14px;font-weight:900;color:var(--ink)}
+.meme-card-foot{margin-top:auto;padding-top:8px}
+.xhs-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;padding:8px 14px;border-radius:6px;
+  border:2px solid #ff2442;background:#ff2442;color:#fff;
+  cursor:pointer;font-family:inherit;text-decoration:none;
+  min-height:36px;
+}
+.xhs-btn:hover{background:#e01f3a;border-color:#e01f3a;color:#fff}
+.xhs-hint{font-size:12px;color:var(--muted);font-weight:600;text-align:center;margin-top:12px}
+
+.act-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.act-card{
+  border-radius:12px;padding:20px;border:2px solid var(--line);
+  background:var(--paper3);position:relative;overflow:hidden;
+}
+.act-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;
+}
+.act-card.a1::before{background:var(--blue)}
+.act-card.a2::before{background:var(--accent)}
+.act-card.a3::before{background:var(--brand)}
+.act-card.a4::before{background:var(--accent2)}
+.act-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.act-num{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.act-date{font-family:var(--font-d);font-size:1.5rem;font-weight:900;color:var(--accent)}
+.act-card h3{font-family:var(--font-d);font-size:1.25rem;font-weight:900;margin-bottom:8px}
+.act-card .geng{font-size:15px;font-weight:700;margin-bottom:10px}
+.act-card .scene{font-size:13px;color:var(--muted);font-weight:600;margin-top:10px;line-height:1.45}
+.act-card .hook3{font-size:12px;font-weight:900;color:var(--accent2);margin-top:8px}
+.act-card .cta{font-size:12px;font-weight:700;color:var(--accent);margin-top:6px}
+
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px;position:relative}
+.timeline::before{
+  content:"";position:absolute;top:28px;left:8%;right:8%;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.3;
+}
+.tl-item{
+  background:var(--paper3);border:2px solid var(--line);border-radius:10px;
+  padding:16px 12px;text-align:center;position:relative;z-index:1;
+}
+.tl-dot{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--paper);
+  font-size:12px;font-weight:900;margin-bottom:8px;
+}
+.tl-when{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.08em}
+.tl-act{font-size:14px;font-weight:900;margin:6px 0}
+.tl-hook{font-size:12px;color:var(--accent);font-weight:700}
+
+.kol-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.kol-tab{
+  font-size:13px;font-weight:900;padding:8px 16px;border-radius:8px;
+  border:2px solid var(--line);background:var(--paper3);cursor:default;
+}
+.kol-tab.on{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+
+.house{
+  margin-top:20px;border:2px solid var(--line);border-radius:12px;overflow:hidden;
+  background:var(--paper3);
+}
+.house-roof{
+  background:var(--accent);color:var(--paper);padding:22px;text-align:center;
+}
+.house-roof .t1{font-family:var(--font-d);font-size:clamp(1.3rem,2.5vw,1.7rem);font-weight:900}
+.house-roof .t2{font-size:15px;font-weight:700;margin-top:8px;opacity:.9}
+.journey-h{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:2px solid var(--line)}
+.jstep{padding:16px 12px;text-align:center;border-right:1px solid var(--line);font-size:13px;font-weight:600}
+.jstep:last-child{border-right:none}
+.jstep .when{font-family:var(--font-d);font-size:1.4rem;font-weight:900;color:var(--accent)}
+.jstep .theme{font-weight:900;margin:4px 0}
+.pillars{display:grid;grid-template-columns:1fr auto 1fr;gap:0;border-bottom:2px solid var(--line)}
+.pillar{padding:20px 16px;font-size:13px;font-weight:600;line-height:1.5}
+.pillar .lbl{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--muted)}
+.pillar h4{font-family:var(--font-d);font-size:1.1rem;font-weight:900;color:var(--accent);margin:6px 0}
+.spine{
+  padding:20px 24px;text-align:center;border-left:2px dashed var(--accent2);
+  border-right:2px dashed var(--accent2);background:rgba(217,119,6,.06);
+  min-width:140px;display:flex;flex-direction:column;justify-content:center;
+}
+.spine .tag{font-size:11px;font-weight:900;color:var(--accent2)}
+.spine strong{font-family:var(--font-d);font-size:1.15rem;font-weight:900;color:var(--accent2)}
+.house-foot{padding:14px;text-align:center;font-size:13px;font-weight:600;color:var(--muted);background:var(--paper2)}
+
+.close-block{
+  margin-top:32px;padding:clamp(32px,5vw,48px) 0;
+  text-align:center;border-top:3px solid var(--accent);
+}
+.close-tagline{font-family:var(--font-d);font-size:1.15rem;font-weight:900;margin-top:16px}
+.logo-close{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;font-size:13px;font-weight:700;color:var(--muted)}
+
+.closing-video{
+  margin:clamp(28px,4vw,40px) auto 0;max-width:720px;text-align:center;
+}
+.closing-video-label{
+  font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--accent2);
+  text-transform:uppercase;margin-bottom:12px;
+}
+.closing-video-player{
+  width:100%;border-radius:12px;border:2px solid var(--line);
+  background:var(--ink);display:block;box-shadow:0 8px 24px rgba(26,24,20,.12);
+}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+.bullets{list-style:none;margin-top:12px}
+.bullets li{
+  padding:8px 0 8px 20px;position:relative;font-size:15px;font-weight:600;
+  border-bottom:1px dashed var(--line);
+}
+.bullets li::before{content:"▸";position:absolute;left:0;color:var(--accent2);font-weight:900}
+
+/* ── 附录折叠（表格降级为 leave-behind） ── */
+details.appendix{margin-top:18px;border:2px dashed var(--line);border-radius:10px;background:var(--paper3)}
+details.appendix summary{cursor:pointer;padding:14px 18px;font-size:13px;font-weight:900;color:var(--muted);list-style:none;display:flex;align-items:center;gap:10px;user-select:none}
+details.appendix summary::-webkit-details-marker{display:none}
+details.appendix summary::before{content:"▸";color:var(--accent2);font-weight:900;transition:transform .2s}
+details.appendix[open] summary::before{transform:rotate(90deg)}
+details.appendix summary:hover{color:var(--accent)}
+details.appendix .inner{padding:0 18px 18px}
+details.appendix .inner .tbl-wrap{margin-top:0}
+details.appendix .inner .tbl-wrap + .tbl-wrap{margin-top:14px}
+
+/* ── 原梗→改梗 对照行（替代石铭双表） ── */
+.pair-title{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--accent2);margin-top:16px;text-transform:uppercase}
+.pair-list{display:grid;gap:8px;margin-top:8px}
+.pair-row{
+  display:grid;grid-template-columns:1fr auto 1.1fr;gap:10px;align-items:center;
+  padding:10px 14px;background:var(--paper3);border:1px solid var(--line);
+  border-radius:8px;font-size:13px;font-weight:600;
+}
+.pair-row .o{color:var(--muted)}
+.pair-row .arr{color:var(--accent2);font-weight:900}
+.pair-row .r{font-weight:900}
+
+/* ── 全周期语态阶梯 ── */
+.lifecycle{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.lc-step{
+  background:var(--paper3);border:2px solid var(--line);border-radius:10px;
+  padding:16px 14px;text-align:center;position:relative;
+}
+.lc-step::after{
+  content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);
+  color:var(--accent2);font-weight:900;font-size:16px;z-index:2;
+}
+.lc-step:last-child::after{display:none}
+.lc-step .ph{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--muted)}
+.lc-step .line{font-family:var(--font-d);font-size:1.1rem;font-weight:900;color:var(--accent);margin:8px 0 6px}
+.lc-step .use{font-size:12px;font-weight:600;color:var(--muted);line-height:1.5}
+
+/* ── 五星卡一句懂 ── */
+.star-card .say{font-size:12px;font-weight:800;margin-top:8px;line-height:1.5}
+.star-card.navy .say{color:var(--paper)}
+
+.back-top{
+  position:fixed;bottom:24px;right:24px;width:44px;height:44px;
+  border:2px solid var(--accent);background:var(--paper3);color:var(--accent);
+  border-radius:50%;font-size:18px;font-weight:900;cursor:pointer;z-index:90;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+
+.mob-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:95;
+  background:rgba(245,239,226,.96);backdrop-filter:blur(10px);
+  border-top:2px solid var(--line);
+  padding:6px 8px calc(6px + var(--safe-b));
+  overflow-x:auto;gap:6px;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.mob-nav::-webkit-scrollbar{display:none}
+.mob-nav a{
+  flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 14px;border-radius:999px;
+  font-size:12px;font-weight:900;color:var(--muted);text-decoration:none;
+  border:2px solid var(--line);background:var(--paper3);white-space:nowrap;
+}
+.mob-nav a:active,.mob-nav a:focus-visible{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:960px){
+  :root{--wrap:min(1180px,100% - 32px)}
+  body{padding-bottom:calc(60px + var(--safe-b))}
+  .doc{padding-bottom:calc(100px + var(--safe-b))}
+  .goals,.grid-5,.meme-grid,.timeline,.journey-h{grid-template-columns:repeat(2,1fr)}
+  .pillars{grid-template-columns:1fr}
+  .pillar,.spine{text-align:center}
+  .jstep{border-right:none;border-bottom:1px solid var(--line)}
+  .jstep:last-child{border-bottom:none}
+  .anchor-split,.act-grid,.two-col,.camp-grid,.lifecycle{grid-template-columns:1fr}
+  .lc-step::after{content:"↓";right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%)}
+  .anchor-photo{min-height:auto}
+  .anchor-photo img{flex:none;height:auto}
+  .anchor-copy .tbl-wrap{margin-top:16px !important}
+  .reason-grid{flex:none}
+  .spine{border-left:none;border-right:none;border-top:2px dashed var(--accent2);border-bottom:2px dashed var(--accent2);min-width:0}
+  .nav-mini{display:none}
+  .mob-nav{display:flex}
+  .sec-num{display:none}
+  .back-top{bottom:calc(68px + var(--safe-b));right:16px}
+  .timeline::before{display:none}
+  .hero .cover-kv img{height:clamp(180px,40vw,300px)}
+}
+@media(max-width:560px){
+  :root{--wrap:min(1180px,100% - 24px)}
+  body{font-size:16px}
+  .goals,.grid-5,.meme-grid,.timeline,.journey-h{grid-template-columns:1fr}
+  .reason-grid{grid-template-columns:1fr}
+  .tbl.anchor-tbl th,.tbl.anchor-tbl td{padding:16px 14px;font-size:13px}
+  .tbl{font-size:13px}
+  .tbl th,.tbl td{padding:14px 12px}
+  .hook-box{font-size:1rem;padding:14px 16px}
+  .pair-row{grid-template-columns:1fr;gap:4px}
+  .pair-row .arr{display:none}
+  .pair-row .r::before{content:"→ ";color:var(--accent2)}
+  .mob-nav a{font-size:11px;padding:0 12px}
+}
+</style>
+</head>
+<body>
+
+<div class="geo-deco" aria-hidden="true">
+  <div class="c1"></div><div class="c2"></div>
+  <div class="sq s1"></div><div class="sq s2"></div><div class="tri"></div>
+</div>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+<div class="topbar-inner">
+<span class="brand">ICC GROUP · ID.ERA 5S · v0610-v4</span>
+<nav class="nav-mini" aria-label="章节">
+<a href="#s1">洞察</a><a href="#s2">五星</a><a href="#s3">石铭</a><a href="#s4">数来宝</a>
+<a href="#s5">四幕</a><a href="#s6">评审团</a><a href="#s7">达人</a><a href="#risk">风控</a><a href="#s8">收束</a>
+</nav>
+<span class="tag">爆点秀提案</span>
+</div>
+</header>
+
+<main class="doc">
+
+<!-- 封面 -->
+<section class="hero" id="cover">
+<span class="hero-geo"></span><span class="hero-geo r"></span>
+<span class="chap-watermark">5S</span>
+<h1>上汽大众 ID ERA 5S<br><span class="hl">爆点秀传播提案</span></h1>
+<div class="meta-row">
+<span>上汽大众 SVW</span>
+<img src="assets/vw-logo.svg" alt="大众" width="32" height="32">
+<span>ICC GROUP</span>
+</div>
+<div class="cover-kv"><img src="assets/cover-vw-fleet.png" alt="大众全系车队公路主视觉"></div>
+<p class="sub"><strong>五星战士 · 五星好评</strong> · #看着小小的开着狠狠的</p>
+<div class="pills">
+<span class="pill hot">#看着小小的开着狠狠的</span>
+<span class="pill">#五星战士五星好车</span>
+<span class="pill">#IDERA5S</span>
+</div>
+</section>
+
+<!-- 一、传播洞察 + 提案目的 -->
+<section class="sec" id="s1">
+<span class="sec-num">01</span>
+<div class="sec-head">
+<span class="sec-label">Chapter 01</span>
+<h2>传播<strong class="em">洞察</strong> → 让用户刷到也停、听完也能念</h2>
+<p class="lead">先收束一条脉络，再落到可拍、可测、可追更的上市传播</p>
+</div>
+<div class="quote" style="margin-bottom:20px;border-left-color:var(--accent)"><strong>传播洞察：</strong>家轿脸越来越同质，老百姓真正怕的不是「看着普通」，而是普通背后没料——上市期传播要做的，不是再堆一条参数广告，而是用可拍、可测、可追更的大事件，把智享惠质超五项产品力，收成老百姓愿意复述、愿意参与的顺口溜。</div>
+<p style="font-weight:600;margin-bottom:16px"><strong>从洞察往下落：</strong>买台车，老百姓最怕三件事——<strong>怕选错、怕参数听不懂、怕广告吹完日常打脸。</strong>家轿脸越「乖」，这种怕越藏得深。我们要的是一套刷抖音的人也能接上的顺口溜。</p>
+<div class="goals">
+<div class="goal"><div class="n">01</div><p><strong>一个主 Tag</strong><br>全周期不换</p></div>
+<div class="goal"><div class="n">02</div><p><strong>一个人</strong><br>石铭带热梗</p></div>
+<div class="goal"><div class="n">03</div><p><strong>四幕递进</strong><br>7.9→8.21 追更</p></div>
+<div class="goal"><div class="n">04</div><p><strong>五个卖点</strong><br>都能念出口</p></div>
+</div>
+<div class="two-col" style="margin-top:20px">
+<div>
+<p style="font-weight:900;color:var(--accent);margin-bottom:8px">摇摆决策族</p>
+<p style="font-size:14px;font-weight:600;color:var(--muted)">表看了三个月，怕被人问「为啥不买秦 L / 速腾」→ <strong>看着普通，实测五项都扛打。</strong></p>
+</div>
+<div>
+<p style="font-weight:900;color:var(--accent);margin-bottom:8px">新能源实用族</p>
+<p style="font-size:14px;font-weight:600;color:var(--muted)">怕参数好看、日常不好用 → <strong>能算账、能实测、敢让你来评。</strong></p>
+</div>
+</div>
+<div class="quote"><strong>5S 是五星满配好车；石铭是五星战士——看着小小的，开着狠狠的。</strong></div>
+<div class="bar-navy">战役名：五星战士 · 五星好评 · 主 Tag：#看着小小的开着狠狠的</div>
+</section>
+
+<!-- 二、五星卖点 -->
+<section class="sec" id="s2">
+<span class="sec-num">02</span>
+<div class="sec-head">
+<span class="sec-label">Chapter 02</span>
+<h2>5S 五个字，<strong class="em">五项都能实测</strong></h2>
+<p class="lead">超级符号 · 智享惠质超 · 五星满配图纸 · 能拍、能测、能念</p>
+</div>
+<div class="grid-5">
+<div class="star-card"><h3>享</h3><span class="brief">Space · 移动平层，极致舒享</span><p>35 处魔术空间<br><strong>副驾贵妃榻</strong></p><p class="say">「外表家轿脸，后备箱能装狠货」</p><span class="star-date">7.9 · 反差亮相</span></div>
+<div class="star-card"><h3>智</h3><span class="brief">Smart · 行云智行，满配大脑</span><p>L2++ 高阶智驾<br><strong>15.6 吋云栖智舱</strong></p><p class="say">「智驾不是 PPT，重庆 8D 见真章」</p><span class="star-date">8.3 · 智驾突围</span></div>
+<div class="star-card navy"><h3>质</h3><span class="brief">Strong · 德系钢骨，硬核防守</span><p>德系底盘<br><strong>1300J 底部装甲</strong></p><p class="say">「底盘装甲看得见，大众底子还在」</p><span class="star-date">8.9 · 安全底线</span></div>
+<div class="star-card"><h3>惠</h3><span class="brief">Saving · 黄金超混，极限解压</span><p>2.82L 亏电<br><strong>2000km+ 续航</strong></p><p class="say">「一周充两次，国庆两千公里不慌」</p><span class="star-date">8.21 · 顶流加冕</span></div>
+<div class="star-card"><h3>超</h3><span class="brief">Super · 越级满配，超值大众</span><p>打破 A+ 传统标<br><strong>六项五星同屏</strong></p><p class="say">「这个价位，配置别将就」</p><span class="star-date">8.21 · 顶流加冕</span></div>
+</div>
+<details class="appendix">
+<summary>附录 · 五星图纸完整口径（Brief 副标 × 参数锚点 × 节点 × 抖音前 3 秒）</summary>
+<div class="inner">
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>字母</th><th>维度</th><th>Brief 副标</th><th>核心参数锚点</th></tr></thead>
+<tbody>
+<tr><td><strong>S</strong>mart</td><td><strong>智</strong></td><td>行云智行，满配大脑</td><td>L2++ 高阶智驾 · <strong>15.6 吋云栖智舱</strong></td></tr>
+<tr><td><strong>S</strong>pace</td><td><strong>享</strong></td><td>移动平层，极致舒享</td><td><strong>35 处魔术空间</strong> · <strong>副驾贵妃榻</strong></td></tr>
+<tr><td><strong>S</strong>aving</td><td><strong>惠</strong></td><td>黄金超混，极限解压</td><td><strong>2.82L</strong> 亏电 · <strong>2000km+</strong> 续航</td></tr>
+<tr><td><strong>S</strong>trong</td><td><strong>质</strong></td><td>德系钢骨，硬核防守</td><td>德系底盘 · <strong>1300J</strong> 底部装甲</td></tr>
+<tr><td><strong>S</strong>uper</td><td><strong>超</strong></td><td>越级满配，超值大众</td><td>打破 A+ 传统标 · 六项五星同屏</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>节点</th><th>维度</th><th>Brief 副标</th><th>老百姓一句懂</th><th>抖音前 3 秒</th></tr></thead>
+<tbody>
+<tr><td>7.9</td><td><strong>享</strong></td><td>移动平层，极致舒享</td><td>外表家轿脸，后备箱能装狠货</td><td>「能装下全套装备？」</td></tr>
+<tr><td>8.3</td><td><strong>智</strong></td><td>行云智行，满配大脑</td><td>智驾不是 PPT，重庆 8D 路见真章</td><td>「家轿智驾敢不敢走？」</td></tr>
+<tr><td>8.9</td><td><strong>质</strong></td><td>德系钢骨，硬核防守</td><td>底盘装甲看得见，大众底子还在</td><td>「拆开给你看，还硬不硬？」</td></tr>
+<tr><td>8.21</td><td><strong>惠</strong></td><td>黄金超混，极限解压</td><td>一周充两次，国庆两千公里不慌</td><td>「亏电 2.82 升，敢算吗？」</td></tr>
+<tr><td>8.21</td><td><strong>超</strong></td><td>越级满配，超值大众</td><td>这个价位，配置别将就</td><td>「家轿脸，配置有多满？」</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+</section>
+
+<!-- 三、石铭 -->
+<section class="sec" id="s3">
+<span class="sec-num">03</span>
+<div class="sec-head">
+<span class="sec-label">Chapter 03</span>
+<h2>为啥是石铭：<strong class="em">娃娃脸，狠角色</strong></h2>
+<p class="lead">锚定一个人格形象 · 羞答答的外表，轰隆隆的输出</p>
+</div>
+<div class="anchor-split">
+<div class="anchor-photo">
+<img src="assets/shi-ming-duo.png" alt="石铭 · 医院日常与八角笼反差">
+<span class="lbl">羞答答 / 轰隆隆 · 反差对照</span>
+</div>
+<div class="anchor-copy">
+<div class="hook-box">「快去叫医生——哦，医生正在八角笼里。」</div>
+<div class="quote" style="margin:0 0 12px;padding:14px 18px;font-size:15px"><strong>ID.ERA 5S 就是车圈的石铭</strong>——看着是普通家轿，骨子里底盘装甲拉满、智驾拉满。用最谦卑的姿态，打出最稳的一拳。</div>
+<p class="bio" style="font-size:14px;font-weight:600;color:var(--muted);margin-bottom:12px">昆明中医医院针灸医师 · UFC 签约 · <strong>娃娃脸刺客</strong> · 2024 澳门站高扫 KO 出圈</p>
+<div class="reason-grid">
+<div class="reason-item"><strong>能合作</strong>汽车品类窗口可抢 · 率先锚定</div>
+<div class="reason-item"><strong>全网都在聊</strong>抖音 / 小红书金句能抄能改</div>
+<div class="reason-item"><strong>和 5S 同构</strong>看着小小的 → 开着狠狠的</div>
+<div class="reason-item"><strong>只讲实力</strong>反差 + 专业 · 不炒逆袭叙事</div>
+</div>
+<p class="pair-title">石铭热梗 → 5S 买车场景</p>
+<div class="pair-list">
+<div class="pair-row"><span class="o">羞答答的外表，轰隆隆的输出</span><span class="arr">→</span><span class="r">羞答答的小车，满满当当的装</span></div>
+<div class="pair-row"><span class="o">医生 = 专业、底线、可信</span><span class="arr">→</span><span class="r">德系品质，底线我认</span></div>
+<div class="pair-row"><span class="o">一休假就出去「打人」</span><span class="arr">→</span><span class="r">一实测，五项全扛打</span></div>
+<div class="pair-row"><span class="o">找领导请假，科室准备抢救</span><span class="arr">→</span><span class="r">满载长途，2000km 不慌</span></div>
+</div>
+<p class="pair-title">职业身份金句 → 传播用法</p>
+<div class="pair-list">
+<div class="pair-row"><span class="o">上班医人，下班打人</span><span class="arr">→</span><span class="r">身份反差 · 最广流传</span></div>
+<div class="pair-row"><span class="o">铁拳配碘伏，边打边消毒</span><span class="arr">→</span><span class="r">8.9 质 · 临床级严谨 · 官方解说可用</span></div>
+<div class="pair-row"><span class="o">学医教会我收拳，收拳比出拳更难</span><span class="arr">→</span><span class="r">智驾 · 该出手出手、该收也收</span></div>
+<div class="pair-row"><span class="o">不希望两份职业侵蚀边界</span><span class="arr">→</span><span class="r">品牌气质 · 不炒噱头、只讲实测</span></div>
+</div>
+<p style="font-weight:900;color:var(--accent);font-size:14px;margin-top:14px;text-align:center">白大褂里藏着八角笼，大众的外壳下是满级号</p>
+</div>
+</div>
+</section>
+
+<!-- 四、数来宝 -->
+<section class="sec" id="s4">
+<span class="sec-num">04</span>
+<div class="sec-head">
+<span class="sec-label">Chapter 04</span>
+<h2>热梗 × <strong class="em">五星战士数来宝</strong></h2>
+<p class="lead">先笑 → 再信 → 能传 · 提案现场齐念</p>
+</div>
+<p style="text-align:center;font-weight:700;margin-bottom:8px">石铭评论区爆梗：<strong>「羞答答的玫瑰，轰隆隆的开。」</strong>（20 万+ 赞）</p>
+<div class="shulaibao">
+看着小小的，开着狠狠的，<br>
+空间装得满，智驾尽管查。<br>
+亏电两升八，底盘硬如塔，<br>
+满配都给你——<em>五星战士，五星好评！</em>
+</div>
+<div class="meme-grid">
+<div class="meme-card">
+<span class="stars">★★★★★ · 20 万+ 赞</span>
+<p class="orig">羞答答的玫瑰，轰隆隆的开</p>
+<p class="rewrite">→ 羞答答的家轿，开着狠狠的</p>
+<div class="meme-card-foot"><a class="xhs-btn" href="https://www.xiaohongshu.com/explore/6a1eb8cd000000002100966a?xsec_token=CBcM4ns2I-CLHsAh2MLsCr6kJTIknYoNKv9BHGqrGdfF4=&amp;xsec_source=pc_search&amp;type=video" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></div>
+</div>
+<div class="meme-card">
+<span class="stars">★★★★★ · 主 Tag 母体</span>
+<p class="orig">看着小小的，打着狠狠的</p>
+<p class="rewrite">→ 看着小小的，开着狠狠的</p>
+<div class="meme-card-foot"><a class="xhs-btn" href="https://www.xiaohongshu.com/explore/676a1f6e0000000013018e99?xsec_token=CBPMsR_YI4Ncv3CDBT6SdJATibpWz3SdIp7jsTiwVHGm8=&amp;xsec_source=pc_search&amp;type=video" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></div>
+</div>
+<div class="meme-card">
+<span class="stars">★★★★ · 打工人</span>
+<p class="orig">石铭一休假，就出去打人</p>
+<p class="rewrite">→ 5S 一实测，<strong>五项全扛打</strong></p>
+<div class="meme-card-foot"><a class="xhs-btn" href="https://www.xiaohongshu.com/explore/6a1ab29e0000000035023cbd?xsec_token=CBT0aq3NC-F9Xn_V1OcLFLTiH1QY_874VRfKmAAo2xSrE=&amp;xsec_source=pc_search&amp;type=video" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></div>
+</div>
+<div class="meme-card">
+<span class="stars">★★★★ · 轻敌 · 全周期资产</span>
+<p class="orig">医生你这么讲话，我真的很容易轻敌</p>
+<p class="rewrite">→ 试驾完才服：这台 5S，是我轻敌了</p>
+<div class="meme-card-foot"><a class="xhs-btn" href="https://www.xiaohongshu.com/explore/6a2630f90000000021020138?xsec_token=CBqlyIQFYwIB7g9Qe02AkqXlhBv8psbCfkOc-EiVFG2l0=&amp;xsec_source=pc_search&amp;type=video" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></div>
+</div>
+<div class="meme-card">
+<span class="stars">★★★ · 石铭金句</span>
+<p class="orig">杜绝恶意竞争，从自己做起</p>
+<p class="rewrite">→ 不卷噱头，从五星实测做起</p>
+<div class="meme-card-foot"><a class="xhs-btn" href="https://www.xiaohongshu.com/explore/6a2630f90000000021020138?xsec_token=CBqlyIQFYwIB7g9Qe02AkqXlhBv8psbCfkOc-EiVFG2l0=&amp;xsec_source=pc_search&amp;type=video" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></div>
+</div>
+</div>
+<p class="xhs-hint">点击「看原帖」将在新标签页打开小红书 · 浏览器未登录时可能提示用 App 查看</p>
+<p class="pair-title" style="text-align:center;margin-top:28px">同一个梗，全周期三种语态 —— 调性不散的关键</p>
+<div class="lifecycle">
+<div class="lc-step"><span class="ph">上市期 · 7.9–8.21</span><p class="line">「是我轻敌了」</p><p class="use">实测后服气 · 达人 Reaction 统一收口</p></div>
+<div class="lc-step"><span class="ph">战报期 · 上市后</span><p class="line">「你们又轻敌了」</p><p class="use">销量战报 · 用同一个梗回应质疑</p></div>
+<div class="lc-step"><span class="ph">长尾期 · 口碑</span><p class="line">「还有人轻敌吗？」</p><p class="use">车主口碑接力 · UGC 持续复刻</p></div>
+</div>
+<p style="font-size:13px;font-weight:600;color:var(--muted);text-align:center;margin-top:12px">从不同角度切入，看到的都是同一台车——只换语态，不换说法。</p>
+</section>
+
+<!-- 五、四幕 -->
+<section class="sec" id="s5">
+<span class="sec-num">05</span>
+<div class="sec-head">
+<span class="sec-label">Chapter 05</span>
+<h2>四幕递进 × <strong class="em">数来宝</strong></h2>
+<p class="lead">人格锚点贯穿 · 每幕 = 战役名 + 原梗 + 改梗 + 数来宝 + 可拍画面</p>
+</div>
+<div class="act-grid">
+<article class="act-card a1">
+<div class="act-meta"><span class="act-num">第一幕</span><span class="act-date">7.9</span></div>
+<span class="act-campaign">【反差亮相】</span>
+<p class="act-event">概念片 · 《反差实验室》</p>
+<h3>装得下 · 享</h3>
+<p class="geng">看着小小的，<strong>装着满满的</strong></p>
+<div class="shulaibao xs">看着小小的，装着满满的，<br>三十五处魔术，后备箱不啰嗦。<br>以为家轿装不下？是我轻敌了——<br>看着小小的，装着狠狠的！</div>
+<p class="hook3">3 秒：「这么小的车，能装下全套装备？」</p>
+<figure class="act-visual">
+<img src="assets/contrast-doctor-trunk.png" alt="第一幕可拍画面：白大褂 × 后备箱极限装载">
+<p class="act-visual-cap">可拍画面参考 · 白大褂 × 满满当当的装</p>
+</figure>
+<p class="scene">石铭极限装入 · 一镜到底 · 字幕：不是魔术，是真能装</p>
+<p class="cta">评论：你觉得能装下吗？打「满」</p>
+</article>
+<article class="act-card a2">
+<div class="act-meta"><span class="act-num">第二幕</span><span class="act-date">8.3</span></div>
+<span class="act-campaign">【智驾突围】</span>
+<p class="act-event">重庆 8D 魔幻山城大考 · 打碎「家轿不可能有顶级智驾」偏见</p>
+<h3>别轻敌 · 智</h3>
+<p class="geng">试驾完才服：这智驾，<strong>是我轻敌了</strong></p>
+<div class="shulaibao xs">重庆八 D 路，小蓝灯一亮，<br>NOA 该出手出手、该收也收。<br>以为家轿不敢走？是我轻敌了——<br>看着小小的，开着狠狠的。</div>
+<p class="hook3">3 秒：「重庆这条路，家轿智驾敢不敢走？」</p>
+<figure class="act-visual">
+<img src="assets/contrast-octagon-fight.png" alt="第二幕气质参考：家轿进八角笼，真能打">
+<p class="act-visual-cap">气质画面参考 · 真能打，才敢叫 ID.ERA 5S</p>
+</figure>
+<p class="scene">8D 第一视角 · 石铭副驾反应 · 车垂主考 · 多机位实况直播</p>
+<p class="cta">评论：敢让 NOA 开吗？打「敢」或「不敢」</p>
+</article>
+<article class="act-card a3">
+<div class="act-meta"><span class="act-num">第三幕</span><span class="act-date">8.9</span></div>
+<span class="act-campaign">【安全底线】</span>
+<p class="act-event">「临床级严谨」底盘实测 · 摆锤撞击示意（实验室条件）</p>
+<h3>扛打 · 质</h3>
+<p class="geng"><strong>铁拳配碘伏，边打边消毒</strong> · 参数摆出来太实在</p>
+<div class="shulaibao xs">一千三百 J 装甲，大厂不省料。<br>参数摆出来太实在，<br>质量这一科，五星好评。</div>
+<p class="hook3">3 秒：「拆开给你看，合资还硬不硬？」</p>
+<p class="scene">1300J 装甲可视化 · 摆锤示意 · 石铭：「底线我认」· 预售权益</p>
+<p class="cta">评论：说好说坏，打「硬」</p>
+</article>
+<article class="act-card a4">
+<div class="act-meta"><span class="act-num">第四幕</span><span class="act-date">8.21</span></div>
+<span class="act-campaign">【顶流加冕】</span>
+<p class="act-event">五星好评滚屏墙 · 成都车展图腾冲线</p>
+<h3>跑得远 · 惠 + 超</h3>
+<p class="geng">上班通勤省油，<strong>下班 2000km 不慌</strong></p>
+<div class="shulaibao xs">满载实测走蜀道，两千公里心不慌。<br>五星战士五星好车，现场齐念这一口——<br><em>看着小小的，开着狠狠的！</em></div>
+<p class="hook3">3 秒：「亏电 2.82 升，满载两千公里慌不慌？」</p>
+<p class="scene">满载公测数据上屏 · 主舞台★★★★★滚屏墙 · 全场齐念数来宝</p>
+<p class="cta">评论：国庆跑长途慌不慌？打「不慌」</p>
+</article>
+</div>
+</section>
+
+<!-- 六、大众评审团 -->
+<section class="sec" id="s6">
+<span class="sec-num">06</span>
+<div class="sec-head">
+<span class="sec-label">Chapter 06</span>
+<h2>第二条线：<strong class="em">大众评审团</strong></h2>
+<p class="lead">刺客悬赏令 · 差评不删帖 · 真实口碑说话（悬赏金额待客户确认）</p>
+</div>
+<div class="camp-grid">
+<div class="camp-card"><h4>官方 · 做庄悬赏</h4><p>发布《刺客悬赏令》· 不设限、不控评 · 差评邀请二次深度试驾</p></div>
+<div class="camp-card"><h4>车垂 · 硬核主考</h4><p>头部车垂接单揭榜 · 8D 山城最严苛实测 · 多机位实况直播</p></div>
+<div class="camp-card"><h4>全民 · 接单挑刺</h4><p>真实车主门店试驾 · 社交平台无滤镜发声 · 参与挑战（金额待定）</p></div>
+</div>
+<div class="timeline" style="margin-top:20px">
+<div class="tl-item"><span class="tl-dot">7.9</span><span class="tl-when">反差亮相</span><p class="tl-act">官方发悬赏</p><p class="tl-hook">全网找刺客 · 第一关空间</p></div>
+<div class="tl-item"><span class="tl-dot">8.3</span><span class="tl-when">智驾突围</span><p class="tl-act">车垂大 V 下场</p><p class="tl-hook">全网云监考 · 别信广告信实测</p></div>
+<div class="tl-item"><span class="tl-dot">8.9</span><span class="tl-when">安全底线</span><p class="tl-act">真实评价大赏</p><p class="tl-hook">说好说坏都贴出来 · 好评转捐公益可选</p></div>
+<div class="tl-item"><span class="tl-dot">8.21</span><span class="tl-when">顶流加冕</span><p class="tl-act">万人点亮五星</p><p class="tl-hook">滚屏墙汇聚真实评价 · 齐念数来宝</p></div>
+</div>
+<ul class="bullets" style="margin-top:20px">
+<li><strong>石铭</strong> = 开拳引爆 + 副驾真实反应</li>
+<li><strong>车垂</strong> = 评审团主考 · 硬核测评定调</li>
+<li><strong>官方</strong> = 定规则 + 悬赏出资（待定）+ 差评不删帖</li>
+</ul>
+</section>
+
+<!-- 七、达人延展 -->
+<section class="sec" id="s7">
+<span class="sec-num">07</span>
+<div class="sec-head">
+<span class="sec-label">Chapter 07</span>
+<h2>达人延展：<strong class="em">汽车垂类 × 健身 / 体育</strong></h2>
+<p class="lead">石铭开拳引爆 · 车垂背书 · 健身体育破圈（生活剧情少量辅助）</p>
+</div>
+<div class="act-grid" style="margin-top:0">
+<article class="act-card a2">
+<div class="act-meta"><span class="act-num">汽车达人 · 硬核实测</span><span class="act-date">8.3</span></div>
+<h3>重庆 8D NOA 实测</h3>
+<p class="geng">3 秒：「这条路，你敢放手吗？」</p>
+<p class="scene">立交加塞第一视角 + 小蓝灯 + 接管统计 · 与第二幕同节点共振</p>
+</article>
+<article class="act-card a1">
+<div class="act-meta"><span class="act-num">汽车达人 · 硬核实测</span><span class="act-date">全周期</span></div>
+<h3>「轻敌了」Reaction</h3>
+<p class="geng">3 秒：「我以为它很普通…」</p>
+<p class="scene">试驾前后反差切片，结尾念主 Tag · 全周期语态资产的达人版</p>
+</article>
+<article class="act-card a4">
+<div class="act-meta"><span class="act-num">健身 / 体育 · 人设破圈</span><span class="act-date">7.9</span></div>
+<h3>装备装载挑战</h3>
+<p class="geng">3 秒：「格斗包 + 护具，家轿装得下吗？」</p>
+<p class="scene">全套装备极限装入后备箱，计时挑战 · 与第一幕同节点共振</p>
+</article>
+<article class="act-card a3">
+<div class="act-meta"><span class="act-num">健身 / 体育 · 人设破圈</span><span class="act-date">8.3</span></div>
+<h3>收拳哲学 × 智驾</h3>
+<p class="geng">3 秒：「出拳容易，收拳难」</p>
+<p class="scene">石铭金句 → 智驾该出手出手、该收也收 · 人设与产品同构</p>
+</article>
+</div>
+<details class="appendix">
+<summary>附录 · 达人创意完整清单（汽车 5 条 × 健身体育 5 条）</summary>
+<div class="inner">
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>汽车达人方向</th><th>3 秒钩子</th><th>拍什么</th><th>节点</th></tr></thead>
+<tbody>
+<tr><td><strong>后备箱极限装载</strong></td><td>家轿脸，能装多少？</td><td>露营装备 / 婴儿车极限塞入，一镜到底</td><td>7.9</td></tr>
+<tr><td><strong>重庆 8D NOA 实测</strong></td><td>这条路，你敢放手吗？</td><td>立交加塞第一视角 + 小蓝灯 + 接管统计</td><td>8.3</td></tr>
+<tr><td><strong>底盘拆解解读</strong></td><td>1300J 装甲，看得见吗？</td><td>举升台 + 装甲截面 + 7 气囊点位</td><td>8.9</td></tr>
+<tr><td><strong>亏电油耗实测</strong></td><td>2.82L 是实验室数据？</td><td>通勤实测，仪表盘 + 加油小票同框</td><td>8.21</td></tr>
+<tr><td><strong>「轻敌了」Reaction</strong></td><td>我以为它很普通…</td><td>试驾前后反差切片，结尾念主 Tag</td><td>全周期</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tbl-wrap" style="margin-top:16px">
+<table class="tbl">
+<thead><tr><th>健身 / 体育方向</th><th>3 秒钩子</th><th>拍什么</th><th>节点</th></tr></thead>
+<tbody>
+<tr><td><strong>装备装载挑战</strong></td><td>格斗包 + 护具，家轿装得下吗？</td><td>全套装备极限装入后备箱，计时挑战</td><td>7.9</td></tr>
+<tr><td><strong>收拳哲学 × 智驾</strong></td><td>出拳容易，收拳难</td><td>石铭金句 → 智驾该出手出手、该收也收</td><td>8.3</td></tr>
+<tr><td><strong>轻敌体能反差</strong></td><td>以为家轿好欺负？</td><td>训练热身 vs 试驾一脚油门 / 过弯 Reaction</td><td>8.3</td></tr>
+<tr><td><strong>长途拉练续航</strong></td><td>外场训练两千公里慌不慌？</td><td>满载器材跨省，油耗 / 续航上屏</td><td>8.21</td></tr>
+<tr><td><strong>满级号反差</strong></td><td>外壳家轿脸，内核什么水平？</td><td>训练前后反差 × 5S 同构剪辑</td><td>全周期</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<p style="font-size:13px;font-weight:600;color:var(--muted);margin-top:12px">生活剧情（夫妻选车、国庆返乡等）保留 2–3 条作人群补位，产能主给健身 / 体育达人。</p>
+<div class="bar-navy" style="margin-top:20px">石铭 = 开拳引爆 · 车垂 = 评审团主考 · 达人 = 机制裂变破圈</div>
+</section>
+
+<!-- 八、风控预案 -->
+<section class="sec" id="risk">
+<span class="sec-num">08</span>
+<div class="sec-head">
+<span class="sec-label">Chapter 08</span>
+<h2>风控预案：<strong class="em">敢玩，因为兜得住</strong></h2>
+<p class="lead">三个高杠杆机制，各配一套预案 · 具体响应时效与客户共定</p>
+</div>
+<div class="camp-grid">
+<div class="camp-card"><h4>石铭 · 单点绑定预案</h4><p>四幕事件独立成立，石铭是放大器、不是地基——对档期 / 赛果 / 个人舆情设触发点，缺位时由车垂主考 + 达人矩阵承接「开拳位」。商务侧前置确认其「医生身份商用」的边界与意愿。</p></div>
+<div class="camp-card"><h4>差评不删帖 · 分级响应</h4><p>体验类差评：邀约二次深度试驾并跟拍回访，把差评变内容；产品硬伤类：升级客户工程口径，统一回复、不在评论区对线；恶意黑稿：平台投诉 + 法务通道，主话题区不纠缠。</p></div>
+<div class="camp-card"><h4>主 Tag · 语义防线</h4><p>「狠」只指实力狠——装得狠、省得狠、扛得狠，全部物料不出现激进驾驶画面。所有改梗过三关：冷读仍是正面意思 · 不碰暴力 / 失能 / 事故词 · 与主 Tag 同向。</p></div>
+</div>
+</section>
+
+<!-- 九、收束 -->
+<section class="sec" id="s8">
+<span class="sec-num">09</span>
+<div class="sec-head">
+<span class="sec-label">Chapter 09</span>
+<h2>一张图讲完：<strong class="em">Tag · 人 · 四幕 · 评审团</strong></h2>
+</div>
+<div class="house">
+<div class="house-roof">
+<div class="t1">五星战士 · 五星好评</div>
+<div class="t2">#看着小小的开着狠狠的</div>
+</div>
+<div class="journey-h">
+<div class="jstep"><div class="when">7.9</div><div class="theme">反差亮相</div>装着满满的</div>
+<div class="jstep"><div class="when">8.3</div><div class="theme">智驾突围</div>是我轻敌了</div>
+<div class="jstep"><div class="when">8.9</div><div class="theme">安全底线</div>参数太实在</div>
+<div class="jstep"><div class="when">8.21</div><div class="theme">顶流加冕</div>2000km 不慌</div>
+</div>
+<div class="pillars">
+<div class="pillar"><span class="lbl">左柱</span><h4>石铭</h4>带梗的人<br>热梗→数来宝 · 开拳引爆</div>
+<div class="spine"><span class="tag">中轴</span><strong>五星好车</strong><p style="font-size:12px;margin-top:6px">智享惠质超<br>五项都能测</p></div>
+<div class="pillar" style="text-align:right"><span class="lbl">右柱</span><h4>大众评审团</h4>悬赏公测<br>欢迎挑刺</div>
+</div>
+<div class="house-foot">四幕事件刷记忆 · 车垂+健身体育达人破圈 · 石铭档期抢档中</div>
+</div>
+<details class="appendix">
+<summary>另案 · 爆点秀与日常抖音线的分工（如需展开，另行汇报）</summary>
+<div class="inner">
+<div class="tbl-wrap divide-table" style="margin-top:0">
+<table class="tbl">
+<thead><tr><th></th><th>爆点秀（四幕递进）</th><th>日常抖音线（Social）</th></tr></thead>
+<tbody>
+<tr><td><strong>任务</strong></td><td>上市大事件 · 刷记忆 · 可拍可追</td><td>日常节奏 · 帮用户做决策</td></tr>
+<tr><td><strong>符号</strong></td><td>#看着小小的开着狠狠的 · 数来宝</td><td>#实在清单 / #不后悔清单</td></tr>
+<tr><td><strong>机制</strong></td><td>大众评审团 · 四幕实测战役</td><td>后悔清单划线 · 实在人买大众</td></tr>
+<tr><td><strong>关系</strong></td><td colspan="2" style="text-align:center;font-weight:900;color:var(--accent)">同频五星产品锚 · 分工互补 · 创意平台不混用</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+</section>
+
+<!-- 收尾 -->
+<div class="close-block">
+<div class="shulaibao">
+看着小小的，开着狠狠的，<br>
+空间装得满，智驾尽管查。<br>
+亏电两升八，底盘硬如塔，<br>
+满配都给你——<em>五星战士，五星好评！</em>
+</div>
+<div class="pills">
+<span class="pill hot">#看着小小的开着狠狠的</span>
+<span class="pill">#五星战士五星好车</span>
+<span class="pill">#IDERA5S</span>
+</div>
+<p class="close-tagline"><strong>白大褂里藏着八角笼，大众的外壳下是满级号</strong></p>
+<div class="logo-close">
+<span>上汽大众 SVW</span>
+<img src="assets/vw-logo.svg" alt="" width="32" height="32">
+<span>ICC GROUP · 2026-06-10 · v0610-v4</span>
+</div>
+<div class="closing-video">
+<p class="closing-video-label">附录视频</p>
+<video class="closing-video-player" controls playsinline preload="metadata" aria-label="ID.ERA 5S 爆点秀附录视频">
+<source src="assets/closing-video.mp4" type="video/mp4">
+您的浏览器不支持视频播放，请下载观看。
+</video>
+</div>
+</div>
+
+</main>
+
+<button type="button" class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<nav class="mob-nav" aria-label="手机章节导航">
+<a href="#cover">封面</a>
+<a href="#s1">目的</a>
+<a href="#s2">五星</a>
+<a href="#s3">石铭</a>
+<a href="#s4">数来宝</a>
+<a href="#s5">四幕</a>
+<a href="#s6">评审团</a>
+<a href="#s7">达人</a>
+<a href="#risk">风控</a>
+<a href="#s8">收束</a>
+</nav>
+
+<script>
+const bar=document.getElementById('progress'),backTop=document.getElementById('backTop');
+function onScroll(){
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  bar.style.width=(h>0?window.scrollY/h*100:0)+'%';
+  backTop.classList.toggle('show',window.scrollY>400);
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+backTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+</script>
+</body>
+</html>
